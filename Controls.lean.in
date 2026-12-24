@@ -1,0 +1,24 @@
+import Review486
+
+open Filter Real Erdos486 Review486
+open scoped Topology
+
+-- Reverse the comparison between inclusive and strict cutoffs.
+example (B : Set ℕ) {n : ℕ} (hn : 2 ≤ n) : avg B n ≤ logAverage B n :=
+  (sandwich B hn).1
+
+-- Omit the exceptional zero when padding the system.
+example {A : Set ℕ} (hA : 0 ∉ A) (X : (n : A) → Set (ZMod (n : ℕ))) :
+    avoid (pad A X) = survivors A X :=
+  paddedSet hA X
+
+-- Move just one of the simultaneous limits.
+example {B : Set ℕ} {a b d : ℝ} (visits : Visits B a b) (hd : d ∈ Set.Icc a b) :
+    ∃ u : ℕ → ℕ, StrictMono u ∧ Tendsto (avg B ∘ u) atTop (𝓝 d) ∧
+      Tendsto (fun j => logAverage B (u j)) atTop (𝓝 (d + 1)) :=
+  simultaneous visits hd
+
+-- Activate the modulus at equality.
+example : ¬ ∀ X : (n : ℕ) → Set (ZMod n),
+    ∃ d, {m : ℕ | ∀ n, 0 < n → n ≤ m → (m : ZMod n) ∉ X n}.HasLogDensity d :=
+  Review486.erdos_486
